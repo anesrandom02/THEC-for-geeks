@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            THECforgeeks
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                margin-left: 0;
+                margin-top: 0;
+                margin-right: 0;
+            }
+            .page-bg {
+                position: fixed;   
+                inset: 0;          
+                z-index: -1;       
+                background:
+                    radial-gradient(900px 500px at 10% -10%, rgba(124, 140, 255, 0.28), transparent 60%), /* blue glow */
+                    radial-gradient(700px 420px at 90% 10%,  rgba(45, 212, 191, 0.16), transparent 60%), /* teal glow */
+                    radial-gradient(600px 400px at 70% 70%,  rgba(139, 92, 246, 0.12), transparent 65%), /* purple glow */
+                    linear-gradient(180deg, #0b1220 0%, #0a1120 100%);                                  /* dark base */
+            }
+            .page-bg::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+                background-size: 40px 40px; /* grid spacing */
+                mask-image: radial-gradient(circle at center, black 30%, transparent 100%); /* fade edges */
+                opacity: 0.5;
+            }
+            .chose-card{
+                height: 90px;
+                width:1640px;
+                background-color: #0e204679;
+                gap: 0;
+                margin-left: 0;
+                opacity: 50%;
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                position: relative;
+                z-index: 20;
+            }
+            .logo_card{
+                height: 60px;
+                width: 60px;
+                background-color: #5f8cee;
+                position: relative;
+                border-radius: 5px;
+                top: -77px;
+                box-shadow:
+                    0 0 8px rgba(95, 140, 238, 0.85),
+                    0 0 18px rgba(95, 140, 238, 0.45);
+                margin-left: 15px;
+                overflow: hidden;
+            }
+            .our_logo{
+                position: absolute;
+                top: -5px;
+                left: -5px;
+                width: 70px;
+                height: 70px;
+                z-index: 30;
+            }
+            .title-part-1{
+                color: white;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI',sans-serif ;
+                position: relative;
+                margin-left: 90px;
+                top:-150px;
+                font-size: 25px;
+                z-index: 30;
+            }
+            .title-part-2{
+                color: rgb(145, 112, 242);
+                font-family: 'Plus Jakarta Sans', 'Segoe UI',sans-serif ;
+                position: relative;
+                margin-left: 160px;
+                top:-210px;
+                font-size: 25px;
+                z-index: 30;
+            }
+            .info-1{
+                color: rgba(255, 255, 255, 0.254);
+                position: relative;
+                margin-left: 1500px;
+                top: -255px;
+                cursor: pointer;
+                z-index: 30;
+            }
+            .info-wrap {
+                position: relative;
+                display: inline-block;
+                margin-left: 1500px;
+                top: -255px;
+                z-index: 30;
+            }
+
+            .info-wrap .info-1 {
+                margin: 0;
+                top: 0;
+                color: rgba(255, 255, 255, 0.72);
+                cursor: pointer;
+                transition: color 0.2s ease;
+            }
+
+            .info-wrap:hover .info-1 {
+                color: #ffffff;
+            }
+
+            .why-us-popover {
+                position: absolute;
+                top: calc(100% + 12px);
+                right: 0;
+                width: 260px;
+                min-height: 110px;
+                padding: 16px;
+                box-sizing: border-box;
+                border-radius: 12px;
+                background: rgba(14, 32, 70, 0.88);
+                border: 1px solid rgba(145, 112, 242, 0.45);
+                box-shadow:
+                    0 14px 32px rgba(0, 0, 0, 0.5),
+                    0 0 18px rgba(95, 140, 238, 0.22);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                color: #eef2ff;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 13px;
+                line-height: 1.5;
+                z-index: 30;
+
+    /* Hidden by default */
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px);
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+            }
+
+            .info-wrap:hover .why-us-popover {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                z-index: 30;
+            }
+            
+            .design-card{
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                background-color: rgba(25, 75, 183, 0.3);
+                border: 2px solid rgba(63, 106, 198, 0.55);
+                border-radius: 50px;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                height: 40px;
+                padding: 4px 18px 4px 14px;
+                margin-left:24px;
+                margin-top: 0;
+                position: relative;
+                z-index: 10;
+                transform: translateY(-110px);
+
+            }
+            .design-card-cercl{
+                height: 15px;
+                width:15px;
+                position: relative;
+                background-color: rgb(113, 243, 113);
+                margin-left: 15px;
+                margin-top: 15px;
+                box-shadow:
+                    0 0 8px rgba(113, 248, 118, 0.85),
+                    0 0 18px rgba(136, 254, 146, 0.45);
+                border-radius: 100%;
+                top: -6px;
+
+            }
+            .descreption{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif ;
+                font-size: 15px;
+                color: white;
+                position: relative;
+                margin-left: 30px;
+                top: 0px;
+            }
+            .code-window {
+                background: linear-gradient(180deg, #17233d 0%, #111a2e 100%);
+                border: 1px solid rgba(255,255,255,0.1);
+                border-radius: 22px;
+                box-shadow: var(--shadow);
+                overflow: hidden;
+                width: 520px;
+                max-width: 100%;
+                min-height: 520px;
+                margin-left: 1060px;
+                flex-direction: column;
+                flex-shrink: 0;
+  /* slight 3D angle by default */
+                transform: perspective(1200px) translateY(0px) (-4deg) rotateX(-4deg);
+                transition: transform 0.3s ease, box-shadow 0.3s ease  ; /* makes the movement smooth */
+                transform: translateY(-90px);
+                position: relative;
+                z-index: 10;
+
+            }
+
+            .code-window:hover {
+  /* moves closer/straighter when the mouse is over it */
+                transform: perspective(1200px) translateY(24px)  (-4deg) rotateX(2deg);
+                box-shadow: 0 28px 55px rgba(0, 0, 0, 0.45);
+            }
+            .window-bar{
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 18px;
+                background: rgba(255, 255, 255, 0.03);
+                font-size: 13px;
+                color: #9fb0cc;   
+                display: flex;
+            }
+            .dots { display: flex; gap: 8px; }
+            .dots span { width: 12px; height: 12px; border-radius: 50%; }
+            .dots .r { background: #f75757; }
+            .dots .y { background: #ddf264; }
+            .dots .g { background: #64f264; }
+            .tabs{
+                display: flex;
+                gap: 8px;
+                padding: 12px 16px 0;
+                background: rgba(0, 0, 0, 0.1);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .tab{
+                padding: 10px 18px;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 14px;
+                color: #9fb0cc;
+                cursor: pointer;
+                border-radius: 10px 10px 0 0;
+                border: 1px solid transparent;
+                border-bottom: none;
+                background: transparent;
+                transition: background 0.2s ease, color 0.2s ease;
+                user-select: none;
+            }
+            .tab::hover{
+                color: #ffffff;
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .tab.active{
+                color: #ffffff;
+                background: #0f1830;
+                border-color: rgba(255, 255, 255, 0.08);
+            }
+            .dot-py{
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #facc15;
+            }
+            .dot-ai{
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #2dd4bf ;
+            }
+            .dpt-cpp{
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background:#38bdf8;
+            }
+            .code-body {
+                padding: 20px 22px;
+                min-height: 320px;
+                background: #0b1224;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size: 13.5px;
+                line-height: 1.65;
+                overflow-x: auto;
+                flex: 1;
+            }
+
+            .code-panel{
+                display: none;
+                margin: 0;
+                white-space: pre-wrap;
+                color: #dbeafe;
+            }
+            .code-panel.active{
+                display: block;
+            }
+            .code-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 18px;
+                font-size: 12.5px;
+                color: #9fb0cc;
+                background: rgba(255, 255, 255, 0.02);
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .status-dot {
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                margin-right: 7px;
+                border-radius: 50%;
+                background: #22c55e;
+            }
+            .text{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: white;
+                font-size: 80px;
+                transform: translateY(-650px);
+                margin-left: 30px;
+                pointer-events: none;
+            }
+            .litle-text{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif ;
+                font-size: large;
+                color: rgba(255, 255, 255, 0.254);
+                margin-left: 35px;
+                transform: translateY(-720px);
+                pointer-events: none;
+            }
+            .start-learning-button{
+                width: 150px;
+                height: 50px;
+                background: #5f8cee;
+                box-shadow:
+                    0 0 8px rgba(95, 140, 238, 0.85),
+                    0 0 18px rgba(95, 140, 238, 0.45);
+                border-radius: 15px;
+                transform: translateY(-700px);
+                margin-left: 30px;
+                display: flex;
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease  ; 
+            }
+            .start-learning{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif ;
+                font-size: 20px;
+                color: white;
+                margin-left: 12px;
+                position: relative;
+                margin-top: 10px;
+
+            }
+            .start-learning-button:hover {
+  /* moves closer/straighter when the mouse is over it */
+                transform: translateY(-705px);
+                box-shadow: 0 28px 55px rgba(0, 0, 0, 0.45);
+            }
+            .correct{
+                height: 20px;
+                width: 20px;
+                color: #3be278;
+                transform: translateY(-680px);
+                margin-left: 35px;
+            }
+            .no-experience{
+                color: rgba(252, 252, 252, 0.439);
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                transform: translateY(-722px);
+                margin-left: 60px;
+            }
+            .correct2{
+                height: 20px;
+                width: 20px;
+                color: #3be278;
+                transform: translateY(-757px);
+                margin-left: 250px;
+            }
+            .learn-to-your-pace{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: rgba(252, 252, 252, 0.439);
+                transform: translateY(-800px);
+                margin-left: 280px;
+            }
+            .correct3{
+                height: 20px;
+                width: 20px;
+                color: #3be278;
+                transform: translateY(-835px);
+                margin-left: 445px;
+            }
+            .Build-a-portfolio{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: rgba(252, 252, 252, 0.439);
+                transform: translateY(-877px);
+                margin-left: 475px;
+            }
+            .learning-tracks{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 20px;
+                color: #5f8cee;
+                margin-left: 35px;
+                transform: translateY(-630px);
+                scroll-margin-top: 24px;
+            }
+            .choose-your-path{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 60px;
+                color: white;
+                margin-left: 35px;
+                transform: translateY(-660px);
+            }
+            .littl-descreption{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 20px;
+                transform: translateY(-710px);
+                margin-left: 36px;
+                color: rgba(255, 255, 255, 0.457);
+            }
+            .python-card{
+                min-height: 560px;
+                width: 450px;
+                border-radius: 28px;
+                background: linear-gradient(180deg, rgba(16, 24, 40, 0.88) 0%, rgba(10, 15, 26, 0.94) 100%);
+                filter: opacity(80%);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                background-color: rgba(252, 252, 252, 0.071);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: 
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                    0 18px 40px rgba(0, 0, 0, 0.45);
+                transform: translateY(-690px);
+                margin-left: 35px;
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease
+            }
+            .python-card:hover{
+                transform: translateY(-695px);
+                box-shadow: 0 28px 55px rgba(0, 0, 0, 0.45);
+                border-color: #f4bf56;
+            }
+            .python-logo{
+                position: relative;
+                width: 75px;
+                height: 75px;
+                background-color: #facc151e;
+                border-radius: 18px;
+                border:  solid 1px #f4bf56 ;
+                margin-left: 45px;
+                margin-top: 35px;
+            }
+            .p-word{
+                position: relative;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 40px;
+                color: #f4bf56;
+                margin-left: 15px;
+                transform: translateY(-32px);
+            }
+            .python-title{
+                color: white;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 40px;
+                transform: translateY(-40px);
+            }
+            .python-descreption{
+                color: rgba(252, 252, 252, 0.439);
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                font-size: 20px;
+                width: 400px;
+                transform: translateY(-50px);
+            }
+            .python-tag-1{
+                height: 40px;
+                width: 90px;
+                background-color: #facc151e;
+                border-radius: 50px;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                position: relative;
+                border: solid 1px #f4bf56 ;
+                transform: translateY(220px);
+                margin-left: 45px;
+                align-items: center;
+            }
+            .p-tag1{
+                position: relative;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: #f4bf56;
+                margin-left: 20px;
+                transform: translateY(-12px);
+                font-size: large;
+            }
+            .python-tag-2{
+                height: 40px;
+                width: 140px;
+                background-color: #facc151e;
+                border-radius: 50px;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                position: relative;
+                border: solid 1px #f4bf56 ;
+                transform: translateY(180px);
+                margin-left: 160px;
+                align-items: center;
+            }
+            .p-tag2{
+                position: relative;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: #f4bf56;
+                margin-left: 20px;
+                transform: translateY(-12px);
+                font-size: large;
+            }
+            .python-tag-3{
+                height: 40px;
+                width: 80px;
+                background-color: #facc151e;
+                border-radius: 50px;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                position: relative;
+                border: solid 1px #f4bf56 ;
+                transform: translateY(139px);
+                margin-left: 330px;
+                align-items: center;
+            }
+            .p-tag3{
+                position: relative;
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: #f4bf56;
+                margin-left: 20px;
+                transform: translateY(-12px);
+                font-size: large;
+            }
+            .learn-python{
+                height: 60px;
+                width: 350px;
+                background-color: #a5881660;
+                border-radius: 20px;
+                border: 1px solid #f4bf56;
+                margin-left: 50px;
+                transform: translateY(170px);
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease
+            }
+            .p-start{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: #eec87d;
+                font-size: 25px;
+                position: relative;
+                margin-left: 80px;
+                transform:translateY(-15px);
+            }
+            .learn-python:hover{
+                background-color: #f8d54765;
+                transform: translateY(165px);
+                box-shadow: 0 28px 55px rgba(0, 0, 0, 0.45);
+
+            }
+            .remember-python{
+                height: 44px;
+                width: 350px;
+                background-color: rgba(255, 255, 255, 0.04);
+                border-radius: 14px;
+                border: 1px solid rgba(226, 232, 240, 0.25);
+                margin-left: 50px;
+                transform: translateY(185px);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            }
+            .remember-python:hover{
+                background-color: rgba(95, 140, 238, 0.14);
+                border-color: rgba(95, 140, 238, 0.55);
+                transform: translateY(181px);
+                box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+            }
+            .r-start{
+                font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+                color: #e2e8f0;
+                font-size: 18px;
+                margin: 0;
+            }
+            ::-webkit-scrollbar{
+                display: none;
+            }
+
+            /* ---------- Responsive layout for phones and small tablets ---------- */
+            @media (max-width: 900px) {
+                * {
+                    box-sizing: border-box;
+                }
+                body {
+                    position: relative;
+                    overflow-x: hidden;
+                }
+
+                /* Top bar and logo */
+                .chose-card {
+                    width: 100%;
+                    height: 64px;
+                }
+                .logo_card {
+                    position: absolute;
+                    top: 8px;
+                    left: 14px;
+                    margin: 0;
+                    height: 48px;
+                    width: 48px;
+                }
+                .our_logo {
+                    width: 56px;
+                    height: 56px;
+                    top: -4px;
+                    left: -4px;
+                }
+                .title-part-1,
+                .title-part-2 {
+                    position: absolute;
+                    top: 10px;
+                    left: 76px;
+                    margin: 0;
+                    font-size: 19px;
+                    line-height: 1.2;
+                }
+                .title-part-2 {
+                    top: 34px;
+                }
+                .info-wrap {
+                    position: absolute;
+                    top: 22px;
+                    right: 14px;
+                    margin: 0;
+                }
+                .info-wrap .info-1 {
+                    font-size: 15px;
+                }
+                .info-wrap:focus-within .why-us-popover,
+                .info-wrap:active .why-us-popover {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+                .why-us-popover {
+                    width: min(260px, calc(100vw - 28px));
+                }
+
+                /* Beginner-friendly badge */
+                .design-card {
+                    transform: none !important;
+                    margin: 14px 14px 0;
+                    width: auto;
+                    max-width: calc(100% - 28px);
+                    height: auto;
+                    min-height: 40px;
+                    padding: 6px 14px;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
+                .design-card-cercl {
+                    margin: 0;
+                    top: 0;
+                    flex-shrink: 0;
+                }
+                .descreption {
+                    margin: 0;
+                    font-size: 13px;
+                    line-height: 1.4;
+                }
+
+                /* Code preview window */
+                .code-window,
+                .code-window:hover {
+                    transform: none !important;
+                    margin: 20px 12px 0;
+                    width: auto;
+                    max-width: none;
+                    min-height: 0;
+                    border-radius: 16px;
+                }
+                .window-bar {
+                    padding: 10px 14px;
+                    font-size: 12px;
+                }
+                .tabs {
+                    overflow-x: auto;
+                    padding: 8px 10px 0;
+                }
+                .tab {
+                    padding: 8px 14px;
+                    font-size: 13px;
+                }
+                .code-body {
+                    padding: 12px 14px;
+                    min-height: 0;
+                    font-size: 12px;
+                    line-height: 1.55;
+                }
+                .code-panel {
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                }
+                .code-footer {
+                    flex-wrap: wrap;
+                    gap: 6px;
+                    padding: 10px 14px;
+                    font-size: 11px;
+                }
+
+                /* Hero headline, call to action and perks */
+                .text,
+                .litle-text,
+                .start-learning-button,
+                .correct,
+                .correct2,
+                .correct3,
+                .no-experience,
+                .learn-to-your-pace,
+                .Build-a-portfolio,
+                .learning-tracks,
+                .choose-your-path,
+                .littl-descreption,
+                .python-card {
+                    transform: none !important;
+                }
+                .text {
+                    margin: 24px 14px 0;
+                    font-size: 34px;
+                    line-height: 1.25;
+                    overflow-wrap: anywhere;
+                }
+                .litle-text {
+                    margin: 10px 14px 0;
+                    font-size: 15px;
+                    line-height: 1.6;
+                }
+                .start-learning-button {
+                    width: auto;
+                    max-width: 240px;
+                    height: 50px;
+                    margin: 18px 14px 0;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .start-learning-button:hover {
+                    transform: none !important;
+                }
+                .start-learning {
+                    margin: 0;
+                    font-size: 18px;
+                }
+                .correct,
+                .correct2,
+                .correct3 {
+                    display: inline-block;
+                    vertical-align: -4px;
+                    width: 18px;
+                    height: 18px;
+                    margin: 10px 0 0 14px;
+                }
+                .no-experience,
+                .learn-to-your-pace,
+                .Build-a-portfolio {
+                    display: inline;
+                    margin: 0 12px 0 6px;
+                    font-size: 14px;
+                }
+
+                /* Learning tracks section */
+                .learning-tracks {
+                    margin: 36px 14px 0;
+                    font-size: 16px;
+                }
+                .choose-your-path {
+                    margin: 6px 14px 0;
+                    font-size: 32px;
+                }
+                .littl-descreption {
+                    margin: 8px 14px 0;
+                    font-size: 15px;
+                    line-height: 1.6;
+                }
+
+                /* Python track card */
+                .python-card,
+                .python-card:hover {
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: flex-start !important;
+                    gap: 12px !important;
+                    height: auto !important;
+                    width: auto;
+                    margin: 20px 12px 40px;
+                    padding: 16px;
+                    border-radius: 20px;
+                    transform: none !important;
+                }
+                .python-logo {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 10px;
+                    width: 100%;
+                    height: auto;
+                    margin: 0;
+                }
+                .p-word {
+                    position: static;
+                    transform: none !important;
+                    margin: 0;
+                    width: 60px;
+                    height: 60px;
+                    display: grid;
+                    place-items: center;
+                    font-size: 28px;
+                }
+                .python-title {
+                    transform: none !important;
+                    margin: 0;
+                    font-size: 28px;
+                }
+                .python-descreption {
+                    transform: none !important;
+                    margin: 0;
+                    width: 100%;
+                    font-size: 15px;
+                    line-height: 1.6;
+                }
+                .python-tag-1,
+                .python-tag-2,
+                .python-tag-3 {
+                    transform: none !important;
+                    display: inline-flex;
+                    align-items: center;
+                    height: 34px;
+                    width: auto;
+                    padding: 0 14px;
+                    margin: 8px 8px 0 0;
+                }
+                .p-tag1,
+                .p-tag2,
+                .p-tag3 {
+                    transform: none !important;
+                    margin: 0;
+                    font-size: 14px;
+                }
+                .learn-python,
+                .learn-python:hover,
+                .remember-python,
+                .remember-python:hover {
+                    transform: none !important;
+                    width: 100%;
+                    height: 50px;
+                    margin: 14px 0 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .p-start,
+                .r-start {
+                    transform: none !important;
+                    margin: 0;
+                    font-size: 18px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .text {
+                    font-size: 26px;
+                }
+                .choose-your-path {
+                    font-size: 26px;
+                    overflow-wrap: anywhere;
+                }
+                .python-card {
+                    margin: 16px 8px 32px;
+                    padding: 14px;
+                }
+                .code-body {
+                    font-size: 11px;
+                    padding: 10px 12px;
+                }
+            }
+
+
+        </style>
+    </head>
+    <body>
+        <div class="page-bg" aria-hidden="true"></div>
+            <div class="chose-card"></div>
+                <div class="logo_card">
+                    <img src="static/logo_1.png" height="70px" width="70px" class="our_logo">
+                </div>
+                    <p class="title-part-1"><b>THEC</b></p>
+                    <p class="title-part-2"><b>for Geeks</b></p>
+                    <div class="info-wrap" tabindex="0">
+                        <p class="info-1">Why us</p>
+                        <div class="why-us-popover" role="tooltip">
+                            why you will choose this web , its intrsting question<br> because we are THEC , just keeding we are a students like you from the same mhs<br> but just we wnat to share our knowledge with you and make you better and better <br> we will learn without that formal things just students between students and of cours free  
+                        </div>
+                    </div>
+            <div class="design-card">
+                <div class="design-card-cercl"></div> <p class="descreption"><b> Beginner-friendly . Project-based . Free to start</b></p>
+            </div>
+            <div class="code-window" aria-label="Code exemple preview">
+                <div class="window-bar">
+                    <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                    <span>your-first-program</span>
+                </div>
+                <div class="tabs">
+                    <div class="tab active" data-tab="python">python</div>
+                    <div class="tab" data-tab="ai">AI</div>
+                    <div class="tab" data-tab="cpp">C++</div>
+                </div>
+                <div class="code-body">
+                    <pre class="code-panel active" id="panel-python">
+def=name()
+    name=input(name:)
+    print(f"Welcome to THEC, {name}!")
+                    </pre>
+                    <pre class="code-panel" id="panel-ai">
+from sklearn.tree import DecisionTreeClassifier
+X = [[1], [2], [5], [8], [10]]
+y = [0, 0, 1, 1, 1]
+model = DecisionTreeClassifier()
+model.fit(X, y)
+print(model.predict([[6]]))  # [1] = pass!
+                    </pre>
+                    <pre class="code-panel" id="panel-cpp">#include &lt;iostream&gt;
+int main() {
+    std::cout &lt;&lt; "Welcome to THEC!" &lt;&lt; "\n";
+                            return 0;
+    }
+                    </pre>
+                </div>
+                <div class="code-footer">
+                    <span><i class="status-dot"></i>Ready to run</span>
+                    <span>Pick a track &amp; start building</span>
+                </div>
+            </div>
+            <p class="text"><b>
+                Learn,try,upgrade yourself<br> and keep working.
+            </b></p>
+            <p class="litle-text">
+                Step-by-step lessons, hands-on projects, and clear roadmaps that take you from your first line of code to real-world skills.
+            </p>
+            <div class="start-learning-button">
+                <p class="start-learning"><b>Start learning</b></p>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="correct">
+                <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+            </svg>
+            <p class="no-experience"> No experience needed </p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="correct2">
+                <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+            </svg>
+            <p class="learn-to-your-pace">Learn to your pace</p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="correct3">
+                <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+            </svg>
+            <p class="Build-a-portfolio">Build a portfolio</p>
+            <p class="learning-tracks" id="tracks"><b>LEARNING TRACKS</b></p>
+            <p class="choose-your-path"><b>Choose your path</b></p>
+            <p class="littl-descreption">Three tracks designed to take you from curious beginner to confident<br>builder.Start where you are.</p>
+            <div class="python-card">
+                <div class="python-logo">
+                    <p class="p-word"><b>Py</b></p>
+                    <p class="python-title"><b>Python</b></p>
+                    <p class="python-descreption">Learn the most beginner-friendly language. Automate tasks, work with data, and build real programs step by step</p>
+                </div>
+                <div class="python-tag-1">
+                    <p class="p-tag1"><b>Basics</b></p>
+                </div>
+                <div class="python-tag-2">
+                    <p class="p-tag2"><b>Automation</b></p>
+                </div>
+                <div class="python-tag-3">
+                    <p class="p-tag3"><b>Data</b></p>
+                </div>
+                <div class="learn-python">
+                    <p class="p-start"><b>Start python → </b></p>
+                </div>
+                <div class="remember-python">
+                    <p class="r-start"><b>Remember Python →</b></p>
+                </div>
+            </div>
+    <script>
+        const tabs = document.querySelectorAll('.tab[data-tab]');
+        const panels = {
+            python: document.getElementById('panel-python'),
+            ai: document.getElementById('panel-ai'),
+            cpp: document.getElementById('panel-cpp')
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const name = tab.dataset.tab;
+
+      // change tab background/active state
+                tabs.forEach(t => t.classList.toggle('active', t === tab));
+
+      // show the matching code
+                Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === name));
+            });
+        });
+        const startBtn = document.querySelector('.start-learning-button');
+        const tracksSection = document.getElementById('tracks');
+
+        startBtn.addEventListener('click', () => {
+            tracksSection.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+        document.querySelector('.learn-python')?.addEventListener('click', () => {
+            window.location.href = 'python.html';
+        });
+        document.querySelector('.remember-python')?.addEventListener('click', () => {
+            window.location.href = 'remember.html';
+        });
+
+    </script>
+
+    </body>
+</html>
