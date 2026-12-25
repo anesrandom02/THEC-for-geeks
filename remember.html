@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Functions — THEC for Geeks</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            color: #e2e8f0;
+            background: #0b1220;
+            overflow-x: hidden;
+        }
+        .page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(900px 500px at 10% -10%, rgba(124, 140, 255, 0.28), transparent 60%),
+                radial-gradient(700px 420px at 90% 10%, rgba(45, 212, 191, 0.16), transparent 60%),
+                radial-gradient(600px 400px at 70% 70%, rgba(139, 92, 246, 0.12), transparent 65%),
+                linear-gradient(180deg, #0b1220 0%, #0a1120 100%);
+        }
+        .page-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 100%);
+            opacity: 0.5;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 28px;
+            background-color: rgba(14, 32, 70, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #f4bf56;
+            color: #0b1220;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 0 8px #f1c263b2, 0 0 18px #f5cf839f;
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .brand-name span {
+            color: rgb(145, 112, 242);
+        }
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .top-links a {
+            color: rgba(226, 232, 240, 0.72);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        .top-links a:hover {
+            color: #ffffff;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 42px 24px 64px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(244, 191, 86, 0.1);
+            border: 1px solid rgba(244, 191, 86, 0.35);
+            color: #fbd892;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f4bf56;
+            box-shadow: 0 0 8px #f5cb77c3, 0 0 18px #f7dba38a;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            color: #ffffff;
+        }
+        .intro {
+            max-width: 720px;
+            margin: 16px 0 0;
+            font-size: 17px;
+            line-height: 1.7;
+            color: rgba(226, 232, 240, 0.72);
+        }
+
+        .funcs-card {
+            margin-top: 32px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #070d18;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        }
+        .funcs-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .funcs-card-header .label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .funcs-card-header .count {
+            font-size: 13px;
+            color: rgba(226, 232, 240, 0.55);
+        }
+        .funcs-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 15px;
+        }
+        .funcs-table thead th {
+            padding: 14px 20px;
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #f4bf56;
+            background: rgba(95, 140, 238, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .funcs-table tbody td {
+            padding: 13px 20px;
+            color: rgba(226, 232, 240, 0.86);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .funcs-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .funcs-table tbody tr:hover {
+            background: rgba(95, 140, 238, 0.08);
+        }
+        .funcs-table code {
+            font-family: Consolas, 'Fira Code', monospace;
+            font-size: 14px;
+            color: #7aa2f7;
+            white-space: nowrap;
+        }
+
+        .note {
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            background: rgba(244, 191, 86, 0.08);
+            border: 1px solid rgba(244, 191, 86, 0.2);
+            color: rgba(226, 232, 240, 0.8);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .note strong {
+            color: #fbd892;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: #a5881660;
+            border: 1px solid #f4bf56;
+            color: #eec87d;
+        }
+        .btn-primary:hover {
+            background: #f8d54765;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.22);
+            color: #e2e8f0;
+        }
+        .btn-secondary:hover {
+            background: rgba(95, 140, 238, 0.14);
+            border-color: rgba(95, 140, 238, 0.55);
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                padding: 14px 16px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .page {
+                padding: 28px 14px 48px;
+            }
+            .intro {
+                font-size: 15px;
+            }
+            .funcs-table thead {
+                display: none;
+            }
+            .funcs-table,
+            .funcs-table tbody,
+            .funcs-table tr,
+            .funcs-table td {
+                display: block;
+                width: 100%;
+            }
+            .funcs-table tbody tr {
+                padding: 14px 16px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+            .funcs-table tbody td {
+                padding: 4px 0;
+                border: none;
+            }
+            .funcs-table tbody td::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 4px;
+                color: #f4bf56;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a class="brand" href="thec_learning.html">
+            <div class="brand-mark">Py</div>
+            <div class="brand-name">THEC<span>for Geeks</span></div>
+        </a>
+        <nav class="top-links" aria-label="Page links">
+            <a href="thec_learning.html">Home</a>
+            <a href="python.html">Python track</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Quick reference</p>
+        <h1>Most Popular Python Functions</h1>
+        <p class="intro">A small cheat sheet of the built-in functions you will use most often while learning Python. Keep this page handy when you practice.</p>
+
+        <div class="funcs-card">
+            <div class="funcs-card-header">
+                <span class="label">Built-in functions</span>
+                <span class="count">23 essentials</span>
+            </div>
+            <table class="funcs-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>What it does</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-label="Function"><code>print()</code></td><td data-label="What it does">Displays text or values on the screen.</td></tr>
+                    <tr><td data-label="Function"><code>input()</code></td><td data-label="What it does">Reads text typed by the user (always returns a string).</td></tr>
+                    <tr><td data-label="Function"><code>len()</code></td><td data-label="What it does">Returns the number of items in a list, string, dict, etc.</td></tr>
+                    <tr><td data-label="Function"><code>type()</code></td><td data-label="What it does">Returns the data type of a value.</td></tr>
+                    <tr><td data-label="Function"><code>int()</code></td><td data-label="What it does">Converts a value to an integer.</td></tr>
+                    <tr><td data-label="Function"><code>float()</code></td><td data-label="What it does">Converts a value to a decimal number.</td></tr>
+                    <tr><td data-label="Function"><code>str()</code></td><td data-label="What it does">Converts a value to text (string).</td></tr>
+                    <tr><td data-label="Function"><code>bool()</code></td><td data-label="What it does">Converts a value to <code>True</code> or <code>False</code>.</td></tr>
+                    <tr><td data-label="Function"><code>list()</code></td><td data-label="What it does">Creates a list from another collection or iterable.</td></tr>
+                    <tr><td data-label="Function"><code>tuple()</code></td><td data-label="What it does">Creates an immutable (unchangeable) tuple.</td></tr>
+                    <tr><td data-label="Function"><code>set()</code></td><td data-label="What it does">Creates an unordered collection of unique items.</td></tr>
+                    <tr><td data-label="Function"><code>dict()</code></td><td data-label="What it does">Creates a dictionary of key : value pairs.</td></tr>
+                    <tr><td data-label="Function"><code>range()</code></td><td data-label="What it does">Generates a sequence of numbers, mostly used in loops.</td></tr>
+                    <tr><td data-label="Function"><code>sum()</code></td><td data-label="What it does">Adds up all the numbers in an iterable.</td></tr>
+                    <tr><td data-label="Function"><code>min()</code></td><td data-label="What it does">Returns the smallest value from an iterable.</td></tr>
+                    <tr><td data-label="Function"><code>max()</code></td><td data-label="What it does">Returns the largest value from an iterable.</td></tr>
+                    <tr><td data-label="Function"><code>sorted()</code></td><td data-label="What it does">Returns a new list sorted in ascending order.</td></tr>
+                    <tr><td data-label="Function"><code>abs()</code></td><td data-label="What it does">Returns the positive (absolute) value of a number.</td></tr>
+                    <tr><td data-label="Function"><code>round()</code></td><td data-label="What it does">Rounds a number to the nearest integer or to given decimals.</td></tr>
+                    <tr><td data-label="Function"><code>enumerate()</code></td><td data-label="What it does">Gives (index, value) pairs while looping.</td></tr>
+                    <tr><td data-label="Function"><code>zip()</code></td><td data-label="What it does">Pairs items from two or more iterables together.</td></tr>
+                    <tr><td data-label="Function"><code>open()</code></td><td data-label="What it does">Opens a file for reading, writing, or appending.</td></tr>
+                    <tr><td data-label="Function"><code>isinstance()</code></td><td data-label="What it does">Checks whether a value belongs to a given data type.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note"><strong>Tip:</strong> These are built-in functions, so you can use them directly in Python without importing anything.</p>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="python.html">Back to Python track</a>
+            <a class="btn btn-secondary" href="thec_learning.html">Home</a>
+        </div>
+    </main>
+</body>
+</html>
